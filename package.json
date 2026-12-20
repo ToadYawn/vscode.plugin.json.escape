@@ -1,0 +1,56 @@
+{
+  "name": "json-escape",
+  "displayName": "JSON Escape",
+  "description": "通过命令面板将 JSON 转为转义字符串，或将转义字符串还原为 JSON。",
+  "version": "0.1.0",
+  "publisher": "local-json-tools",
+  "private": true,
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ToadYawn/vscode.plugin.json.escape.git"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "keywords": [
+    "json",
+    "escape",
+    "unescape",
+    "转义"
+  ],
+  "main": "./src/extension.js",
+  "icon": "images/icon.png",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsonEscape.escape",
+        "title": "转为转义字符串",
+        "category": "JSON"
+      },
+      {
+        "command": "jsonEscape.unescape",
+        "title": "还原转义字符串",
+        "category": "JSON"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:integration": "node scripts/run-integration.js",
+    "check": "node --check src/json.js && node --check src/extension.js",
+    "package": "vsce package --no-dependencies --skip-license"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  } 
+}

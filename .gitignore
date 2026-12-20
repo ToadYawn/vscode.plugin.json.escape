@@ -32,3 +32,10 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# Node.js / VS Code extension
+node_modules/
+*.vsix
+.vscode-test/
+coverage/
+*.log
